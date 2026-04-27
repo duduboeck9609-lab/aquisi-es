@@ -1,0 +1,624 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--v1:#0d2818;--v2:#1a4731;--v3:#2d6a4f;--v4:#40916c;--d1:#c9a84c;--d2:#f0d080;--c1:#111;--c2:#1a1a1a;--c3:#222;--c4:#2d2d2d;--cb:#3a3a3a;--t1:#f5f5f5;--t2:#aaa;--t3:#666}
+body{font-family:'Source Sans 3',sans-serif;background:transparent;font-size:14px;color:var(--t1)}
+.app{background:#111;border:1px solid var(--cb);border-radius:12px;overflow:hidden}
+.header{background:linear-gradient(135deg,#0a1f12 0%,#1a4731 50%,#0a1f12 100%);border-bottom:2px solid var(--d1);padding:16px 22px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 12px,rgba(201,168,76,.03) 12px,rgba(201,168,76,.03) 24px)}
+.brasao{width:52px;height:52px;border-radius:50%;background:var(--v2);border:2px solid var(--d1);display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:17px;color:var(--d1);flex-shrink:0;z-index:1;position:relative}
+.htexto{z-index:1;position:relative}
+.htitulo{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:19px;color:var(--d1);letter-spacing:1.5px;text-transform:uppercase}
+.hsubt{font-size:11px;color:var(--t2);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.hdata{margin-left:auto;z-index:1;position:relative;text-align:right}
+.dlabel{font-size:11px;color:var(--t2);letter-spacing:1px}
+.dval{font-family:'Rajdhani',sans-serif;font-size:14px;color:var(--d1);font-weight:600}
+.tabs{display:flex;background:#161616;border-bottom:1px solid var(--cb);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:11px 16px;font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--t2);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.tab:hover{color:var(--t1)}
+.tab.ativo{color:var(--d1);border-bottom-color:var(--d1)}
+.painel{display:none;padding:16px 20px}
+.painel.ativo{display:block}
+.metricas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.met{background:var(--c2);border:1px solid var(--cb);border-radius:8px;padding:12px 14px}
+.mlabel{font-size:10px;color:var(--t2);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.mval{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:var(--t1)}
+.mval.d{color:var(--d1)}.mval.g{color:#52b788}.mval.r{color:#e07a5f}
+.twrap{overflow-x:auto;border-radius:8px;border:1px solid var(--cb)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead tr{background:#1a2a1e}
+th{padding:9px 12px;text-align:left;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--d1);font-weight:600;white-space:nowrap;overflow:hidden}
+tbody tr{border-top:1px solid #2a2a2a;transition:background .15s}
+tbody tr:hover{background:var(--c2)}
+td{padding:9px 12px;font-size:13px;color:var(--t1);overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+td.m{color:var(--t2);font-size:12px}
+td.n{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:600;white-space:nowrap}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.ba{background:#1a3a2a;color:#52b788;border:1px solid #2d6a4f}
+.bp{background:#3a2a10;color:#f0c060;border:1px solid #7a5a20}
+.bc{background:#3a1a1a;color:#e07a5f;border:1px solid #7a3030}
+.bi{background:#1a2a3a;color:#74b0d4;border:1px solid #2a5080}
+.btn-r{background:none;border:1px solid #444;border-radius:5px;color:#777;font-size:14px;cursor:pointer;padding:3px 9px;transition:all .2s}
+.btn-r:hover{border-color:#e07a5f;color:#e07a5f;background:#3a1a1a}
+.barra{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.busca input{background:var(--c2);border:1px solid var(--cb);border-radius:7px;padding:7px 12px;font-size:13px;color:var(--t1);font-family:inherit;outline:none;width:200px}
+.busca input::placeholder{color:#555}
+.btn-exp{background:none;border:1px solid var(--d1);border-radius:7px;color:var(--d1);font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:7px 14px;cursor:pointer;transition:all .2s}
+.btn-exp:hover{background:#2a2010}
+.fc{background:var(--c2);border:1px solid var(--cb);border-radius:10px;padding:18px;margin-bottom:16px}
+.ftit{font-family:'Rajdhani',sans-serif;font-size:14px;color:var(--d1);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fgrid.full{grid-template-columns:1fr}
+.campo label{display:block;font-size:10px;color:var(--t2);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.campo input,.campo select,.campo textarea{width:100%;background:#222;border:1px solid #3a3a3a;border-radius:6px;padding:8px 11px;font-size:13px;color:var(--t1);font-family:'Source Sans 3',sans-serif;transition:border-color .2s;outline:none}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--v4)}
+.campo select option{background:#222}
+.campo textarea{resize:vertical;min-height:60px}
+.btn-add{background:var(--v2);border:none;border-radius:7px;color:#fff;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:10px 24px;cursor:pointer;margin-top:14px;transition:background .2s}
+.btn-add:hover{background:var(--v4)}
+.cat-label{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.cat0{background:#1a3a2a;color:#52b788}
+.cat1{background:#2a1a3a;color:#a78bfa}
+.cat2{background:#3a2a10;color:#f0c060}
+.cat3{background:#1a2a3a;color:#74b0d4}
+.empty{text-align:center;padding:30px;color:var(--t2);font-size:13px}
+.rodape{background:#0d0d0d;border-top:1px solid var(--cb);padding:8px 20px;text-align:center;font-size:10px;color:#444;letter-spacing:1px;text-transform:uppercase}
+.grupo-header{background:#1a2a1e;padding:8px 12px;font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--d1);border-top:1px solid var(--cb)}
+.desc-cell{max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:help}
+</style>
+
+<div class="app">
+<div class="header">
+  <div class="brasao">8ª</div>
+  <div class="htexto">
+    <div class="htitulo">8ª Cia Com — DFD Compilado</div>
+    <div class="hsubt">Documento de Formalização de Demanda · Aquisições 2025</div>
+  </div>
+  <div class="hdata">
+    <div class="dlabel">Atualizado em</div>
+    <div class="dval" id="dataAtual"></div>
+  </div>
+</div>
+
+<div class="tabs" id="tabsContainer">
+  <div class="tab ativo" onclick="trocarTab('geral')">Visão Geral</div>
+  <div class="tab" onclick="trocarTab('tic')">TIC / Informática</div>
+  <div class="tab" onclick="trocarTab('consumo')">Material de Consumo</div>
+  <div class="tab" onclick="trocarTab('servico')">Contratação de Serviço</div>
+  <div class="tab" onclick="trocarTab('permanente')">Material Permanente</div>
+  <div class="tab" onclick="trocarTab('gerenciar')">Gerenciar</div>
+</div>
+
+<div id="tab-geral" class="painel ativo">
+  <div class="metricas" id="met-geral"></div>
+  <div class="barra">
+    <div class="busca"><input type="text" id="busca-geral" placeholder="🔍 Buscar em todos..." oninput="renderGeral()"></div>
+    <button class="btn-exp" onclick="exportar()">⬇ Exportar Relatório</button>
+  </div>
+  <div class="twrap">
+    <table>
+      <thead><tr>
+        <th style="width:28px">#</th>
+        <th style="width:110px">Categoria</th>
+        <th style="width:180px">Item</th>
+        <th style="width:auto">Descrição</th>
+        <th style="width:50px">Qtd</th>
+        <th style="width:90px">Valor Unit.</th>
+        <th style="width:90px">Valor Total</th>
+        <th style="width:90px">Situação</th>
+      </tr></thead>
+      <tbody id="tbody-geral"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="tab-tic" class="painel">
+  <div class="metricas" id="met-tic"></div>
+  <div class="barra">
+    <div class="busca"><input type="text" id="busca-tic" placeholder="🔍 Buscar..." oninput="renderCat('tic')"></div>
+  </div>
+  <div class="twrap"><table>
+    <thead><tr>
+      <th style="width:30px">#</th>
+      <th style="width:200px">Item</th>
+      <th style="width:auto">Descrição</th>
+      <th style="width:50px">Qtd</th>
+      <th style="width:95px">Valor Unit.</th>
+      <th style="width:95px">Valor Total</th>
+      <th style="width:95px">Situação</th>
+    </tr></thead>
+    <tbody id="tbody-tic"></tbody>
+  </table></div>
+</div>
+
+<div id="tab-consumo" class="painel">
+  <div class="metricas" id="met-consumo"></div>
+  <div class="barra">
+    <div class="busca"><input type="text" id="busca-consumo" placeholder="🔍 Buscar..." oninput="renderCat('consumo')"></div>
+  </div>
+  <div class="twrap"><table>
+    <thead><tr>
+      <th style="width:30px">#</th>
+      <th style="width:200px">Item</th>
+      <th style="width:auto">Descrição</th>
+      <th style="width:50px">Qtd</th>
+      <th style="width:95px">Valor Unit.</th>
+      <th style="width:95px">Valor Total</th>
+      <th style="width:95px">Situação</th>
+    </tr></thead>
+    <tbody id="tbody-consumo"></tbody>
+  </table></div>
+</div>
+
+<div id="tab-servico" class="painel">
+  <div class="metricas" id="met-servico"></div>
+  <div class="barra">
+    <div class="busca"><input type="text" id="busca-servico" placeholder="🔍 Buscar..." oninput="renderCat('servico')"></div>
+  </div>
+  <div class="twrap"><table>
+    <thead><tr>
+      <th style="width:30px">#</th>
+      <th style="width:200px">Item</th>
+      <th style="width:auto">Descrição</th>
+      <th style="width:50px">Qtd</th>
+      <th style="width:95px">Valor Unit.</th>
+      <th style="width:95px">Valor Total</th>
+      <th style="width:95px">Situação</th>
+    </tr></thead>
+    <tbody id="tbody-servico"></tbody>
+  </table></div>
+</div>
+
+<div id="tab-permanente" class="painel">
+  <div class="metricas" id="met-permanente"></div>
+  <div class="barra">
+    <div class="busca"><input type="text" id="busca-permanente" placeholder="🔍 Buscar..." oninput="renderCat('permanente')"></div>
+  </div>
+  <div class="twrap"><table>
+    <thead><tr>
+      <th style="width:30px">#</th>
+      <th style="width:200px">Item</th>
+      <th style="width:auto">Descrição</th>
+      <th style="width:50px">Qtd</th>
+      <th style="width:95px">Valor Unit.</th>
+      <th style="width:95px">Valor Total</th>
+      <th style="width:95px">Situação</th>
+    </tr></thead>
+    <tbody id="tbody-permanente"></tbody>
+  </table></div>
+</div>
+
+<div id="tab-gerenciar" class="painel">
+  <div class="fc">
+    <div class="ftit">+ Adicionar novo item</div>
+    <div class="fgrid">
+      <div class="campo"><label>Nome do Item *</label><input type="text" id="f-item" placeholder="Nome do item"></div>
+      <div class="campo"><label>Categoria *</label>
+        <select id="f-cat">
+          <option value="tic">TIC / Informática</option>
+          <option value="consumo">Material de Consumo (ND30)</option>
+          <option value="servico">Contratação de Serviço (ND39)</option>
+          <option value="permanente">Material Permanente (ND52)</option>
+        </select>
+      </div>
+      <div class="campo"><label>Quantidade</label><input type="number" id="f-qtd" placeholder="0" min="1"></div>
+      <div class="campo"><label>Valor Unitário (R$)</label><input type="number" id="f-valor" placeholder="0.00" step="0.01"></div>
+      <div class="campo"><label>Situação</label>
+        <select id="f-sit">
+          <option value="Pendente">Pendente</option>
+          <option value="Em andamento">Em andamento</option>
+          <option value="Adquirido">Adquirido</option>
+          <option value="Cancelado">Cancelado</option>
+        </select>
+      </div>
+    </div>
+    <div class="fgrid full" style="margin-top:10px">
+      <div class="campo"><label>Descrição / Especificação</label><textarea id="f-desc" placeholder="Detalhes técnicos, especificações..."></textarea></div>
+    </div>
+    <button class="btn-add" onclick="addItem()">Adicionar Item</button>
+  </div>
+  <div style="color:var(--t2);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">Todos os itens cadastrados</div>
+  <div class="twrap"><table>
+    <thead><tr>
+      <th style="width:28px">#</th>
+      <th style="width:100px">Categoria</th>
+      <th style="width:180px">Item</th>
+      <th style="width:50px">Qtd</th>
+      <th style="width:90px">Valor Total</th>
+      <th style="width:90px">Situação</th>
+      <th style="width:36px"></th>
+    </tr></thead>
+    <tbody id="tbody-ger"></tbody>
+  </table></div>
+</div>
+
+<div class="rodape">8ª Cia Com · DFD Compilado · Sistema de Controle de Aquisições 2025</div>
+</div>
+
+<script>
+const KEY='cia8_dfd_v2';
+const CATS={
+  tic:{label:'TIC / Informática',nd:'',cls:'cat0',cor:'#52b788'},
+  consumo:{label:'Mat. Consumo – ND30',nd:'ND30',cls:'cat1',cor:'#a78bfa'},
+  servico:{label:'Cont. Serviço – ND39',nd:'ND39',cls:'cat2',cor:'#f0c060'},
+  permanente:{label:'Mat. Permanente – ND52',nd:'ND52',cls:'cat3',cor:'#74b0d4'}
+};
+
+const DADOS_INICIAIS=[
+  // TIC
+  {id:1,cat:'tic',item:'Computador Desktop',desc:'Microcomputador Processador 13ª Geração (4 Núcleos, 12MB, 2.50GHz to 4.20GHz, 35W), Memória 16GB DDR4 (2x8GB) 3200MT/s, SSD 256GB PCIe NVMe, 1TB HD, Teclado Multimídia USB ABNT2, Mouse Óptico USB',qtd:6,valor:2796,vt:16776,sit:'Pendente'},
+  {id:2,cat:'tic',item:'Impressora Epson L6270',desc:'Impressora tanque de tinta colorida – Imprime/Copia/Digitaliza. Jato de tinta monocromática otimizada.',qtd:1,valor:3074.904,vt:3074.904,sit:'Pendente'},
+  {id:3,cat:'tic',item:'Impressora Epson L3250',desc:'Furadeira/Parafusadeira de Impacto à Bateria 3/8" 12V Bivolt. Modelo de referência: Makita.',qtd:1,valor:1800,vt:1800,sit:'Pendente'},
+  {id:4,cat:'tic',item:'Impressora Laser BROTHER DCP-B7535DW',desc:'Multifuncional Laser Mono com Wi-Fi e Duplex. 36/34 ppm, duplex automático, USB 2.0, Ethernet, Wi-Fi, ADF 50 páginas, memória 128MB, 250 folhas.',qtd:1,valor:3360,vt:3360,sit:'Pendente'},
+  {id:5,cat:'tic',item:'Memória RAM ECC UDIMM 8GB',desc:'Memória RAM 8GB DDR3L 1600MHz ECC Unbuffered, compatível com HP ProLiant ML310e Gen8 V2. 240 pinos, CL11, dual rank (2Rx8).',qtd:2,valor:910.8,vt:1821.6,sit:'Pendente'},
+  {id:6,cat:'tic',item:'Nobreak 3000VA / 3KVA',desc:'Line Interactive, Senoidal, Bivolt, Gerenciável. DSP, estabilizador interno, 8 tomadas NBR 14136, porta USB/RS-232, software incluso, expansão de bateria externa.',qtd:3,valor:4294.68,vt:12884.04,sit:'Pendente'},
+  {id:7,cat:'tic',item:'Antena PTP NanoStation Loco M2',desc:'Enlace de rede PTP. Frequência 2,4GHz, 802.11b/g/n, até 300 Mbps. Modelo referência: Ubiquiti Loco M2.',qtd:4,valor:1107.948,vt:4431.792,sit:'Pendente'},
+  {id:8,cat:'tic',item:'HD Externo 4TB',desc:'4TB, USB, leitura 2000 MBPS, gravação 200 MBPS. Compatível com Windows.',qtd:1,valor:1111.956,vt:1111.956,sit:'Pendente'},
+  {id:9,cat:'tic',item:'Roteador Wi-Fi',desc:'Modem roteador. Modelo referência: TP-Link Archer C80 Wireless MU-MIMO.',qtd:2,valor:407.64,vt:815.28,sit:'Pendente'},
+  {id:10,cat:'tic',item:"Monitor 24'",desc:'Tela IPS 24" ou superior. Saídas HDMI 1.4 e VGA. Ajuste de inclinação. Bivolt.',qtd:5,valor:1020,vt:5100,sit:'Pendente'},
+  {id:11,cat:'tic',item:'Gabinete Desktop Torre',desc:'Tower ATX, 4 baias, aço, com fonte 500W e cooler.',qtd:3,valor:443.16,vt:1329.48,sit:'Pendente'},
+  {id:12,cat:'tic',item:'Dock Station 2 HD SATA',desc:'Base para 2 HD SATA 2,5 e 3,5. 2x USB 3.0, leitor SD e TF. Clonagem e duplicação.',qtd:2,valor:204,vt:408,sit:'Pendente'},
+  {id:13,cat:'tic',item:'HD 4TB (SATA)',desc:'HD para NVR, 4TB, 5400rpm, SATA-6Gb/s, cache 256MB, 3,5". Modelo referência: WD Purple WD43PURZ.',qtd:1,valor:1136.4,vt:1136.4,sit:'Pendente'},
+  {id:14,cat:'tic',item:'Switch PoE 8 Portas Gigabit',desc:'8 portas RJ45 Gigabit, 2 uplinks RJ45, 1 porta SFP. PoE+ IEEE 802.3af/at, 30W/porta, orçamento PoE 96W.',qtd:3,valor:255.828,vt:767.484,sit:'Pendente'},
+  {id:15,cat:'tic',item:'Unidade SSD 480GB',desc:'SSD 480GB, 2,5", 550MB/s, SATA 3.0. Modelo referência: Kingston SA400S37 480GB.',qtd:4,valor:459.144,vt:1836.576,sit:'Pendente'},
+  {id:16,cat:'tic',item:'Estabilizador 1000VA',desc:'Microprocessado, entrada 220V, saída 110V estabilizada. Proteção sobretensão, subtensão, sobrecarga, curto. Saídas padrão ABNT NBR 14136.',qtd:3,valor:371.88,vt:1115.64,sit:'Pendente'},
+  {id:17,cat:'tic',item:'Rádio Ubiquiti PowerBeam 5AC 25dBi',desc:'Rádio outdoor 5GHz AirMAX AC, ganho 25dBi, throughput 450+ Mbps TCP, porta RJ45 Gigabit, modos AP/Station, alimentação PoE 24V 0.5A Gigabit incluída.',qtd:6,valor:1438.8,vt:8632.8,sit:'Pendente'},
+  {id:18,cat:'tic',item:'Teclado USB ABNT2',desc:'Com fio USB 2.0, Plug and Play, ABNT2 com "Ç", teclado numérico, low-profile, resistente a líquidos, cor preta.',qtd:10,valor:74.244,vt:742.44,sit:'Pendente'},
+  {id:19,cat:'tic',item:'Mouse Óptico USB',desc:'Com fio USB 2.0, ambidestro, 1000 DPI, 3 botões, cabo 1,5m, cor preta. Compatível com Windows e Linux.',qtd:10,valor:50.28,vt:502.8,sit:'Pendente'},
+  // CONSUMO
+  {id:20,cat:'consumo',item:'Lona Preta',desc:'Polietileno de baixa densidade, dimensões 4m x 100m.',qtd:5,valor:180,vt:900,sit:'Pendente'},
+  {id:21,cat:'consumo',item:'Torneira de Jardim',desc:'Torneira de jardim PVC cor preta para montagem em parede.',qtd:20,valor:28,vt:560,sit:'Pendente'},
+  {id:22,cat:'consumo',item:'Cano de PVC 50mm',desc:'Tubo PVC marrom 3m, 1 1/1", 50mm.',qtd:10,valor:90,vt:900,sit:'Pendente'},
+  {id:23,cat:'consumo',item:'Cano de PVC 25mm',desc:'Tubo PVC marrom 6m, 3/4", 25mm.',qtd:10,valor:40,vt:400,sit:'Pendente'},
+  {id:24,cat:'consumo',item:'Joelho PVC 90º 50mm',desc:'Joelho de solda PVC marrom 90º, 50mm.',qtd:30,valor:18,vt:540,sit:'Pendente'},
+  {id:25,cat:'consumo',item:'Bucha de Redução 25/50mm',desc:'Bucha redução soldável longa PVC marrom 50mm/25mm.',qtd:20,valor:18,vt:360,sit:'Pendente'},
+  {id:26,cat:'consumo',item:'Espelho com Moldura',desc:'Espelho tamanho 12, dimensão 12x18cm, com moldura laranjada.',qtd:20,valor:19,vt:380,sit:'Pendente'},
+  {id:27,cat:'consumo',item:'Fita Veda Rosca',desc:'Fita veda rosca branca 18x50m.',qtd:25,valor:9,vt:225,sit:'Pendente'},
+  {id:28,cat:'consumo',item:'Fita Isolante',desc:'Fita isolante antichama preta, filme PVC, cobertura borracha e resinas.',qtd:100,valor:8.5,vt:850,sit:'Pendente'},
+  {id:29,cat:'consumo',item:'Abraçadeira Metal Tipo U ¾"',desc:'Abraçadeira de metal tipo U de ¾".',qtd:50,valor:3.5,vt:175,sit:'Pendente'},
+  {id:30,cat:'consumo',item:'Mangueira de Jardim',desc:'Flex PVC 3 camadas, com engate para torneira e esguicho com jato regulável.',qtd:1,valor:420,vt:420,sit:'Pendente'},
+  {id:31,cat:'consumo',item:'Cano Sanfonado',desc:'Flexível universal branco, compatível com diâmetros 40mm e 50mm.',qtd:20,valor:16,vt:320,sit:'Pendente'},
+  {id:32,cat:'consumo',item:'Emenda RJ45 Ponto a Ponto',desc:'Emenda keystone/in-line RJ45, Cat5e+, corpo ABS, contatos cobre, conformidade TIA/EIA-568.',qtd:100,valor:12,vt:1200,sit:'Pendente'},
+  {id:33,cat:'consumo',item:'Fita Zebrada 7cmx200m',desc:'Fita zebrada amarela e preta, rolo 7cmx200m, isolamento e sinalização.',qtd:25,valor:26,vt:650,sit:'Pendente'},
+  {id:34,cat:'consumo',item:'Limpa Contato Spray 300ml',desc:'Spray de limpeza instantânea, secagem rápida, não condutivo, 300ml mínimo.',qtd:10,valor:36,vt:360,sit:'Pendente'},
+  {id:35,cat:'consumo',item:'Álcool Isopropílico 99%',desc:'Álcool isopropílico 99%+ de pureza, evaporação rápida, 1 litro mínimo.',qtd:10,valor:55,vt:550,sit:'Pendente'},
+  {id:36,cat:'consumo',item:'Flanela de Microfibra',desc:'Microfibra 100% algodão para limpeza, cor laranja, 28x58cm.',qtd:25,valor:15,vt:375,sit:'Pendente'},
+  {id:37,cat:'consumo',item:'Abraçadeira de Nylon (kit 100un)',desc:'Kit 100 abraçadeiras nylon 6.6 preto, 2,5mm x 200mm, travas por catraca.',qtd:15,valor:16,vt:240,sit:'Pendente'},
+  {id:38,cat:'consumo',item:'Papel Adesivo Contact 45cmx25m',desc:'Rolo papel adesivo transparente/cristal, 45cmx25m, espessura 50 micras.',qtd:85,valor:10,vt:850,sit:'Pendente'},
+  {id:39,cat:'consumo',item:'Multímetro Digital',desc:'Visor LCD 3½ dígitos, polaridade automática, teste diodos, bateria 9V. Medição de tensão CA/CC, corrente CC, resistência, continuidade.',qtd:2,valor:290,vt:580,sit:'Pendente'},
+  {id:40,cat:'consumo',item:'Testador de Cabo de Rede',desc:'Testador crimpagem RJ45/RJ11. Alimentação por bateria, LEDs indicadores, indicador de bateria fraca.',qtd:5,valor:45,vt:225,sit:'Pendente'},
+  {id:41,cat:'consumo',item:'Rolo de Sisal 2mm/300m',desc:'Corda sisal oleado laranja, espessura 2mm, 300m.',qtd:10,valor:42,vt:420,sit:'Pendente'},
+  {id:42,cat:'consumo',item:'Fita Dupla Face 12mmx20m',desc:'Fita dupla face 12mmx20m, cor translúcida, alta fixação.',qtd:10,valor:65,vt:650,sit:'Pendente'},
+  {id:43,cat:'consumo',item:'Corda 12mm – 6m',desc:'Cabo Solteiro preta, 100% poliéster, alta resistência, 6m x 12mm.',qtd:15,valor:55,vt:825,sit:'Pendente'},
+  {id:44,cat:'consumo',item:'Corda Nylon 6mm – 15m',desc:'Corda trançada preta nylon/polipropileno/poliéster, 432kg suportado, 15m x 6mm.',qtd:15,valor:60,vt:900,sit:'Pendente'},
+  {id:45,cat:'consumo',item:'Pilhas AA (kit)',desc:'Kit pilha alcalina AA, mínimo 4 unidades, 1,5V, validade mínima 3 anos.',qtd:30,valor:15,vt:450,sit:'Pendente'},
+  {id:46,cat:'consumo',item:'Pilhas AAA (kit)',desc:'Kit pilha alcalina AAA, mínimo 4 unidades, 1,5V, validade mínima 3 anos.',qtd:30,valor:15,vt:450,sit:'Pendente'},
+  {id:47,cat:'consumo',item:'Bateria 9V',desc:'Bateria alcalina 9V, capacidade 400-600mAh.',qtd:10,valor:25,vt:250,sit:'Pendente'},
+  {id:48,cat:'consumo',item:'Cavadeira Articulada',desc:'Cavadeira articulada tipo "Boca de Lobo", cabo de madeira mínimo 120cm.',qtd:3,valor:165,vt:495,sit:'Pendente'},
+  {id:49,cat:'consumo',item:'Pá de Bico',desc:'Pá de bico com cabo de 120cm.',qtd:5,valor:65,vt:325,sit:'Pendente'},
+  {id:50,cat:'consumo',item:'Enxada',desc:'Enxada larga com cabo de 150cm.',qtd:5,valor:75,vt:375,sit:'Pendente'},
+  {id:51,cat:'consumo',item:'Enxadão',desc:'Enxadão estreito 2.0, cabo de madeira 130cm.',qtd:5,valor:120,vt:600,sit:'Pendente'},
+  {id:52,cat:'consumo',item:'Rastelo',desc:'Rastelo de jardim com 22 dentes e cabo.',qtd:8,valor:35,vt:280,sit:'Pendente'},
+  {id:53,cat:'consumo',item:'Cavadeira Reta',desc:'Cavadeira reta com cabo de 140cm.',qtd:5,valor:65,vt:325,sit:'Pendente'},
+  {id:54,cat:'consumo',item:'Picareta',desc:'Picareta estreita, cabo de madeira mínimo 90cm.',qtd:5,valor:110,vt:550,sit:'Pendente'},
+  {id:55,cat:'consumo',item:'Facão 18"',desc:'Facão de mato carbono, sem bainha, 18", cabo PP/PA/TPR.',qtd:5,valor:65,vt:325,sit:'Pendente'},
+  {id:56,cat:'consumo',item:'Tesourão de Poda',desc:'Tesoura cerca viva, lâmina metálica, cabo madeira. 8,2x15,6cm.',qtd:5,valor:62,vt:310,sit:'Pendente'},
+  {id:57,cat:'consumo',item:'Serrote de Poda 12,5"',desc:'Serrote fixo 320mm aço carbono, dentes corte duplo sentido, cabo ergonômico emborrachado.',qtd:5,valor:75,vt:375,sit:'Pendente'},
+  {id:58,cat:'consumo',item:'Vassoura de Piaçava 40cm',desc:'Vassourão piaçava 40cm com cabo de madeira mínimo 120cm.',qtd:10,valor:38,vt:380,sit:'Pendente'},
+  {id:59,cat:'consumo',item:'Rodo de Borracha 60cm',desc:'Rodo grande 60cm borracha com cabo mínimo 120cm.',qtd:8,valor:35,vt:280,sit:'Pendente'},
+  {id:60,cat:'consumo',item:'Cuba de Embutir Oval L37',desc:'Cuba de embutir oval L37, dimensão 49x36,5cm.',qtd:3,valor:190,vt:570,sit:'Pendente'},
+  {id:61,cat:'consumo',item:'Cinto para Roçadeira Stihl',desc:'Colete duplo, alça nylon, compatível com roçadeira Stihl MS 250.',qtd:5,valor:110,vt:550,sit:'Pendente'},
+  {id:62,cat:'consumo',item:'Alicate de Corte 8"',desc:'Alicate de corte diagonal isolado 8", cabo emborrachado.',qtd:10,valor:45,vt:450,sit:'Pendente'},
+  {id:63,cat:'consumo',item:'Alicate Universal 8"',desc:'Alicate universal 8", liga de aço, cabo isolado plástico/borracha.',qtd:10,valor:50,vt:500,sit:'Pendente'},
+  {id:64,cat:'consumo',item:'Cadeado 35mm',desc:'Cadeado latão maciço 35mm com 2 chaves.',qtd:10,valor:45,vt:450,sit:'Pendente'},
+  {id:65,cat:'consumo',item:'Cadeado 25mm',desc:'Cadeado latão maciço 25mm com 2 chaves.',qtd:10,valor:35,vt:350,sit:'Pendente'},
+  {id:66,cat:'consumo',item:'Lâmpada LED 20W E27',desc:'LED 20W, base E27, 6500K branco frio, bivolt.',qtd:20,valor:15,vt:300,sit:'Pendente'},
+  {id:67,cat:'consumo',item:'Mangueira Gasolina 5m',desc:'Mangueira combustível Nylon PA 11/12, extra flexível, 5m x 10mm.',qtd:5,valor:75,vt:375,sit:'Pendente'},
+  {id:68,cat:'consumo',item:'Cadeado 50mm',desc:'Cadeado latão maciço 50mm com 2 chaves.',qtd:10,valor:56,vt:560,sit:'Pendente'},
+  {id:69,cat:'consumo',item:'Trena 5mx19mm',desc:'Trena 5mx19mm, estojo anatômico, fita de aço mm/pol, gancho ajustável, presilha de cinto.',qtd:10,valor:28,vt:280,sit:'Pendente'},
+  {id:70,cat:'consumo',item:'Cabo Flexível 1,5mm Azul (100m)',desc:'Cabo flexível 750V, 1,5mm, 100m, cobre eletrolítico 100% puro, ABNT NM 280, cor azul.',qtd:5,valor:310,vt:1550,sit:'Pendente'},
+  {id:71,cat:'consumo',item:'Bocal/Plafonier E27',desc:'Bocal de porcelana E27 branco, tensão 220V ou bivolt.',qtd:15,valor:15,vt:225,sit:'Pendente'},
+  {id:72,cat:'consumo',item:'Cabo Flexível 2,5mm Azul (100m)',desc:'Cabo flexível 750V, 2,5mm, 100m, azul.',qtd:5,valor:170,vt:850,sit:'Pendente'},
+  {id:73,cat:'consumo',item:'Cabo Flexível 1,5mm Preto (100m)',desc:'Cabo flexível 750V, 1,5mm, 100m, cobre eletrolítico 100% puro, ABNT NM 280, cor preta.',qtd:5,valor:310,vt:1550,sit:'Pendente'},
+  {id:74,cat:'consumo',item:'Interruptor com Tomada 20A',desc:'Interruptor simples com tomada 20A branca para condulete.',qtd:20,valor:19,vt:380,sit:'Pendente'},
+  {id:75,cat:'consumo',item:'Tomada 20A 4x2 2P+T',desc:'Conjunto de tomada 20A 4x2 de 2P+T.',qtd:20,valor:23,vt:460,sit:'Pendente'},
+  {id:76,cat:'consumo',item:'Massa Plástica 400g',desc:'Massa plástica 400g com catalisador, ideal para cuba de acoplar.',qtd:5,valor:35,vt:175,sit:'Pendente'},
+  {id:77,cat:'consumo',item:'Plugue Macho 20A 2P+T',desc:'Plugue tomada macho 2P+T de 20A.',qtd:15,valor:16,vt:240,sit:'Pendente'},
+  {id:78,cat:'consumo',item:'Plugue Fêmea 20A 2P+T',desc:'Plugue tomada fêmea 20A com 2P+T.',qtd:15,valor:23,vt:345,sit:'Pendente'},
+  {id:79,cat:'consumo',item:'Refletor LED 200W IP66',desc:'Refletor LED holofote 200W, branco frio 6500K, IP66, à prova d\'água.',qtd:20,valor:55,vt:1100,sit:'Pendente'},
+  {id:80,cat:'consumo',item:'Cabo Flexível 1,5mm Preto 2 (100m)',desc:'Cabo flexível 750V, 1,5mm, 100m, cor preta.',qtd:5,valor:170,vt:850,sit:'Pendente'},
+  {id:81,cat:'consumo',item:'Funil Flexível 160mm',desc:'Funil plástico bico flexível 160mm, bocal 16cm, bico 25cm, para abastecimento.',qtd:5,valor:30,vt:150,sit:'Pendente'},
+  {id:82,cat:'consumo',item:'Jogo de Conectores Engate Rápido',desc:'Kit 4 peças engate rápido rosca ¼ NPT metal: engate rápido, espigão latão, pino engate rosca externa e interna ¼.',qtd:5,valor:35,vt:175,sit:'Pendente'},
+  {id:83,cat:'consumo',item:'Mangueira Ar Comprimido 50m',desc:'Mangueira ar comprimido/pneumática 300Psi, 50m, ¼" interno, PVC.',qtd:1,valor:350,vt:350,sit:'Pendente'},
+  {id:84,cat:'consumo',item:'Tarraxa Ômega (válvulas Schrader)',desc:'Chave tarraxa ômega para remoção/instalação de válvulas Schrader, zamac/aço, encaixe chave de roda.',qtd:5,valor:25,vt:125,sit:'Pendente'},
+  {id:85,cat:'consumo',item:'Espátula Chata 60cm (Pneu)',desc:'Espátula chata 60cm em aço resistente para pneu.',qtd:5,valor:65,vt:325,sit:'Pendente'},
+  {id:86,cat:'consumo',item:'Testador de Bateria Automotivo',desc:'Testador digital de baterias, escala 8-25V, display LCD, pinças jacaré, compatível 6V/12V/24V.',qtd:5,valor:180,vt:900,sit:'Pendente'},
+  {id:87,cat:'consumo',item:'Caneta de Polaridade 12/24V',desc:'Caneta de teste de polaridade 12V/24V com LED indicador, para circuitos automotivos.',qtd:5,valor:85,vt:425,sit:'Pendente'},
+  {id:88,cat:'consumo',item:'Lanterna de Cabeça Recarregável',desc:'LED recarregável USB/bivolt, lítio integrado, faixa ajustável, modos alto/médio/baixo/pisca, IPX4, até 6h.',qtd:6,valor:75,vt:450,sit:'Pendente'},
+  {id:89,cat:'consumo',item:'Cabo de Madeira para Machado',desc:'Madeira selecionada (eucalipto/cedro), ~90cm, secção oval, acabamento lixado.',qtd:5,valor:38,vt:190,sit:'Pendente'},
+  {id:90,cat:'consumo',item:'Lanterna LED COB 10W',desc:'Lanterna portátil LED COB 10W, 300 lúmens, corpo plástico, pilhas/bateria, refletor amplo.',qtd:5,valor:65,vt:325,sit:'Pendente'},
+  {id:91,cat:'consumo',item:'Cabo de Força T ¾ Pol',desc:'Cabo força em T encaixe ¾", forjado aço cromo vanádio, acabamento cromado.',qtd:3,valor:160,vt:480,sit:'Pendente'},
+  {id:92,cat:'consumo',item:'Cabo de Força T 1 Pol',desc:'Cabo tipo T com encaixe 1" e 25 pol de comprimento, aço gedore-vanádi.',qtd:3,valor:280,vt:840,sit:'Pendente'},
+  {id:93,cat:'consumo',item:'Luva PU Tamanho P',desc:'Luva PU, tamanho P, suporte nylon 13 fios, CA aprovado, resistente à abrasão.',qtd:10,valor:16,vt:160,sit:'Pendente'},
+  {id:94,cat:'consumo',item:'Luva PU Tamanho M',desc:'Luva PU, tamanho M, suporte nylon 13 fios, CA aprovado, resistente à abrasão.',qtd:10,valor:16,vt:160,sit:'Pendente'},
+  {id:95,cat:'consumo',item:'Máscara Solda Automática',desc:'Autodim, sensor arco elétrico, tonalidade DIN 9-13, proteção UV/IR, ajuste de cabeça, CA aprovado.',qtd:1,valor:200,vt:200,sit:'Pendente'},
+  {id:96,cat:'consumo',item:'Abafador Auricular (Concha)',desc:'Protetor auricular tipo concha, NRRsf ≥ 19dB, arco aço ajustável, almofadas macias, CA aprovado.',qtd:3,valor:55,vt:165,sit:'Pendente'},
+  {id:97,cat:'consumo',item:'Protetor Auricular Plug (cx 50 pares)',desc:'Plug espuma descartável, NRRsf ≥ 23dB, embalagem individual, PU recuperação lenta, CA aprovado. Cx 50 pares.',qtd:5,valor:75,vt:375,sit:'Pendente'},
+  {id:98,cat:'consumo',item:'Avental Couro Soldador',desc:'Raspa de couro bovino, mínimo 100cm, costura aramida, CA aprovado. Proteção faíscas/respingos/calor.',qtd:3,valor:95,vt:285,sit:'Pendente'},
+  {id:99,cat:'consumo',item:'Luvas para Soldador',desc:'Raspa de couro bovino, punho longo 15-20cm, reforço na palma, CA aprovado.',qtd:5,valor:28,vt:140,sit:'Pendente'},
+  {id:100,cat:'consumo',item:'Óculos de Proteção',desc:'Tipo ampla visão, lente policarbonato incolor, anti-risco, CA aprovado.',qtd:6,valor:22,vt:132,sit:'Pendente'},
+  {id:101,cat:'consumo',item:'Luva Nitrila',desc:'Alta resistência química/solventes/óleos, 30-33cm, espessura 0,35mm, CA aprovado. Par.',qtd:10,valor:15,vt:150,sit:'Pendente'},
+  {id:102,cat:'consumo',item:'Fita Adesiva 45mmx100m',desc:'Fita adesiva transparente polipropileno/adesivo acrílico, 45mmx100m.',qtd:30,valor:16,vt:480,sit:'Pendente'},
+  {id:103,cat:'consumo',item:'Respirador Semi-Facial',desc:'1 via, filtro vapores orgânicos/gases ácidos, 4 pontos, válvula exalação, CA aprovado. 3M 3200 ou similar.',qtd:3,valor:120,vt:360,sit:'Pendente'},
+  {id:104,cat:'consumo',item:'Kit Refil Tinta Epson L6270',desc:'Refil EcoTank Epson L6270 – linha 504 pigmentada. Kit: Ciano, Magenta, Amarelo e Preto.',qtd:5,valor:191.352,vt:956.76,sit:'Pendente'},
+  {id:105,cat:'consumo',item:'Refil Tinta Epson L3250',desc:'Refil EcoTank Epson L3250 – linha 544 corante. Kit: Ciano, Magenta, Amarelo e Preto.',qtd:5,valor:271.08,vt:1355.4,sit:'Pendente'},
+  {id:106,cat:'consumo',item:'Caixa de Manutenção Epson L6270',desc:'Caixa de manutenção para Epson L6270.',qtd:3,valor:168,vt:504,sit:'Pendente'},
+  {id:107,cat:'consumo',item:'Caixa de Manutenção Epson L3250',desc:'Caixa Tanque Manutenção Epson L1110/L3110/L3150/L3250.',qtd:3,valor:51.12,vt:153.36,sit:'Pendente'},
+  {id:108,cat:'consumo',item:'Refil Tinta HP Smart Tank 584',desc:'Kit HP GT52/GT53: Ciano (70ml), Magenta (70ml), Amarelo (70ml), Preto (90ml). Compatível com HP Smart Tank 584.',qtd:2,valor:479.52,vt:959.04,sit:'Pendente'},
+  {id:109,cat:'consumo',item:'Cartucho Toner BROTHER DCP-B7535DW',desc:'Toner preto TN-B021, rendimento 2.600 páginas, 100% novo, com chip, garantia 3 meses.',qtd:10,valor:48,vt:480,sit:'Pendente'},
+  {id:110,cat:'consumo',item:'Cartucho Toner BROTHER MFC 7840W',desc:'Toner preto TN-360 (ou TN-330), ~2.600 páginas, compatível MFC-7840W/HL-2140/DCP-7040.',qtd:5,valor:120,vt:600,sit:'Pendente'},
+  {id:111,cat:'consumo',item:'Cartucho Toner SAMSUNG SCX-3405',desc:'Toner preto MLT-D101S, ~1.500 páginas (5% cobertura A4), compatível SCX-3405/FW.',qtd:5,valor:96,vt:480,sit:'Pendente'},
+  {id:112,cat:'consumo',item:'Conversor HDMI para VGA',desc:'Adaptador Conversor de Vídeo HDMI Macho para VGA Fêmea.',qtd:5,valor:37.56,vt:187.8,sit:'Pendente'},
+  {id:113,cat:'consumo',item:'Conversor VGA para HDMI',desc:'Adaptador Conversor de Vídeo VGA Macho para HDMI Fêmea.',qtd:5,valor:33.48,vt:167.4,sit:'Pendente'},
+  {id:114,cat:'consumo',item:'Cabo de Rede UTP Cat5e Azul (cx)',desc:'4 pares, cobre nu, 24AWG, PVC anti-chama, cor azul, UTP-5e.',qtd:3,valor:874.8,vt:2624.4,sit:'Pendente'},
+  {id:115,cat:'consumo',item:'Cabo de Rede Blindado SFTP Cat5e (cx)',desc:'Cat5e SFTP, dupla blindagem (foil + malha), condutor 100% cobre, 24AWG, 100MHz, 1Gbps, ANSI/TIA-568, ABNT NBR 14703, ANATEL. Cx 300/305m.',qtd:1,valor:1221.6,vt:1221.6,sit:'Pendente'},
+  {id:116,cat:'consumo',item:'Multímetro MD-430 INCOTERM',desc:'Multímetro digital à bateria 9V, modelo MD-430.',qtd:1,valor:250.224,vt:250.224,sit:'Pendente'},
+  {id:117,cat:'consumo',item:'Localizador/Testador Cabo Ethernet',desc:'Kit portátil (transmissor/receptor), RJ45 e RJ11, teste continuidade/wiremap, identificação PoE, bateria, bolsa transporte.',qtd:2,valor:190.8,vt:381.6,sit:'Pendente'},
+  {id:118,cat:'consumo',item:'Conector RJ45 Cat5e (kit 100un)',desc:'Conector RJ45 macho 8P8C, Cat6/5e UTP, pinos ouro 50µin, termoplástico UL 94V-0, T568A/B.',qtd:6,valor:25.2,vt:151.2,sit:'Pendente'},
+  {id:119,cat:'consumo',item:'Limpa Contato Elétrico Spray',desc:'Aerossol para remoção de sujeira/oxidação/oleosidade/umidade, sem resíduos.',qtd:5,valor:21.24,vt:106.2,sit:'Pendente'},
+  {id:120,cat:'consumo',item:'Carretel Estanho Solda 500g 1mm',desc:'Estanho carretel 500g, fio sólido, 60% Sn, trifluxo, diâmetro 1mm.',qtd:1,valor:208.8,vt:208.8,sit:'Pendente'},
+  {id:121,cat:'consumo',item:'Alicate Punch Down',desc:'Alicate inserção tipo impacto, lâmina intercambiável 110/66, regulagem pressão. Para Cat5e/Cat6.',qtd:1,valor:58.092,vt:58.092,sit:'Pendente'},
+  {id:122,cat:'consumo',item:'Alicate para Crimpar RJ45',desc:'Alicate de crimpagem RJ45. Modelo referência: Furukawa 35030017.',qtd:2,valor:58.104,vt:116.208,sit:'Pendente'},
+  {id:123,cat:'consumo',item:'Balun Passivo para Câmeras (par)',desc:'Balun passivo transmissão vídeo, UTP para Coaxial, Cat5/Cat6. Modelo referência: VB 501 P G2.',qtd:10,valor:42.624,vt:426.24,sit:'Pendente'},
+  {id:124,cat:'consumo',item:'Cabo P10/P10 – 20 metros',desc:'Cabo áudio profissional P10 Macho x P10 Macho, 20m, blindado.',qtd:2,valor:217.2,vt:434.4,sit:'Pendente'},
+  {id:125,cat:'consumo',item:'Cabo P10/P2 – 20 metros',desc:'Cabo áudio profissional P10 Macho x P2 Macho (3,5mm), 20m, PVC preto, blindado.',qtd:2,valor:82.056,vt:164.112,sit:'Pendente'},
+  {id:126,cat:'consumo',item:'Adaptador USB-Ethernet RJ45',desc:'Adaptador USB-Ethernet RJ45, entrada USB 3.0, saída RJ45.',qtd:5,valor:31.032,vt:155.16,sit:'Pendente'},
+  {id:127,cat:'consumo',item:'DPS Ethernet RJ45 10kA',desc:'Protetor Contra Surtos RJ45 DPS DK-XRJ45 10kA.',qtd:8,valor:263.88,vt:2111.04,sit:'Pendente'},
+  // SERVIÇO
+  {id:128,cat:'servico',item:'Manutenção de Impressoras',desc:'Contratação de serviço de manutenção de impressoras.',qtd:8,valor:420,vt:3360,sit:'Pendente'},
+  {id:129,cat:'servico',item:'Instalação DPS Tipo 2 e Aterramento',desc:'Empresa especializada: fornecimento e instalação de DPS Classe II (Tipo 2), NBR 5410. Inclui aterramento (hastes, barramentos, cabos), fixação, cabeamento, identificação, testes e emissão de ART.',qtd:1,valor:9390,vt:9390,sit:'Pendente'},
+  {id:130,cat:'servico',item:'Instalação de Ar Condicionado',desc:'Instalação de Ar Condicionado Inverter, Quente e Frio, de 12.000 BTUs.',qtd:3,valor:1000,vt:3000,sit:'Pendente'},
+  // PERMANENTE
+  {id:131,cat:'permanente',item:'Aquecedor de Água a Gás',desc:'GLP Bivolt, 1 ducha e 2 torneiras, ignição automática, painel digital Touch, filtro de água, queimador multi-estágios (mínimo 2). Modelo referência: Komeco Ko 16di G2 Digital.',qtd:2,valor:1800,vt:3600,sit:'Pendente'},
+  {id:132,cat:'permanente',item:'Bomba Pressurizadora de Água',desc:'120W, 220V/bivolt, pressão máx 9mca, vazão máx 1800L/h, operação automática e manual, revestimento anticorrosivo. Modelo referência: Foxlux 120W.',qtd:3,valor:450,vt:1350,sit:'Pendente'},
+  {id:133,cat:'permanente',item:'Chuveiro Elétrico 5500W',desc:'Chuveiro 5500W branco, mínimo 3 temperaturas, monocano pequeno para fixação.',qtd:10,valor:150,vt:1500,sit:'Pendente'},
+  {id:134,cat:'permanente',item:'Cadeira de Escritório (Presidente)',desc:'Assento e encosto madeira/espuma 55kg/m³, tecido preto, braços fixos PP, base aço, pistão a gás, suporta até 120kg.',qtd:15,valor:480,vt:7200,sit:'Pendente'},
+  {id:135,cat:'permanente',item:'Kit 12 Peças Chave Fixa',desc:'Aço cromo vanádio niquelado: 6x7, 8x9, 10x11, 12x13, 14x15, 16x17, 18x19, 20x22, 21x23, 24x26, 25x28, 27x32mm.',qtd:5,valor:200,vt:1000,sit:'Pendente'},
+  {id:136,cat:'permanente',item:'Kit Chave de Fenda Isolada 1000V',desc:'Haste aço Cr-V, isolação 1000V CA. Kit 6 peças: 3 ponta chata + 3 ponta cruzada.',qtd:5,valor:150,vt:750,sit:'Pendente'},
+  {id:137,cat:'permanente',item:'Hard Case Baú (80x50x50cm interno)',desc:'MDF 6mm preto TX, interno 80x50x50cm, externo 84x54x54cm, 4 rodízios giratórios c/ freio, espuma ethafoam 11mm, alumínio e cantoneiras.',qtd:2,valor:1500,vt:3000,sit:'Pendente'},
+  {id:138,cat:'permanente',item:'Conjunto Mesa + Cadeira Polipropileno',desc:'Mesa monobloco PP 70x70x70cm, cadeiras PP suportam 182kg, 53,7x53,4x79,4cm. Conjunto com mesa e cadeiras.',qtd:350,valor:10,vt:3500,sit:'Pendente'},
+  {id:139,cat:'permanente',item:'Cinta Catraca 20m / 3T',desc:'Kit cinta amarração com catraca e gancho, 20m, capacidade 3T, poliéster alta tenacidade, ganchos aço forjado.',qtd:5,valor:190,vt:950,sit:'Pendente'},
+  {id:140,cat:'permanente',item:'Furadeira Elétrica de Impacto 750W',desc:'750W, 220V/bivolt, 0-3800rpm, mandril 1/2" 13mm, 0-47250ipm. Inclui limitador de profundidade, chave mandril, empunhadeira, maleta. Modelo referência: Bosch GSB 13 Re.',qtd:3,valor:490,vt:1470,sit:'Pendente'},
+  {id:141,cat:'permanente',item:'Parafusadeira Elétrica 24V',desc:'2000mAh, 0-450/0-1600RPM, torque 60Nm, bivolt, inclui bateria, carregador e maleta. Modelo referência: WAP K21 ID03.',qtd:5,valor:450,vt:2250,sit:'Pendente'},
+  {id:142,cat:'permanente',item:'Roçadeira à Combustão Stihl FS 221',desc:'Potência mín. 1,7kW/2,3cv, 37,7cm³, tanque 750ml, 3 lâminas 300mm. Modelo referência: Stihl FS 221.',qtd:2,valor:3650,vt:7300,sit:'Pendente'},
+  {id:143,cat:'permanente',item:'Carrinho de Mão 65L',desc:'Caçamba metálica cinza 65L, pneu câmara 3.5/8", pintura eletrostática a pó, empunhaduras ergonômicas emborrachadas.',qtd:2,valor:390,vt:780,sit:'Pendente'},
+  {id:144,cat:'permanente',item:'Notebook AMD Ryzen 5 15,6"',desc:'Ryzen 5 7520U, 8GB RAM, SSD 512GB, tela 15,6" Full HD, Linux, ABNT2, Wi-Fi, Bluetooth, HDMI, leitor SD, 4h+, bivolt.',qtd:2,valor:3300,vt:6600,sit:'Pendente'},
+  {id:145,cat:'permanente',item:'Projetor Multimídia Full HD Wi-Fi',desc:'Wi-Fi integrado, Full HD (1920x1080), 5200 lúmens ANSI, contraste 2000:1, vida útil lâmpada 5000h, zoom óptico, keystone H/V, HDMI/USB/VGA, Miracast/AirPlay, bivolt.',qtd:2,valor:1900,vt:3800,sit:'Pendente'},
+  {id:146,cat:'permanente',item:'Escada Articulada Alumínio 4 Partes',desc:'4 partes, 20 degraus, carga máx 150kg, altura 5,35m estendida / 2,61m pintor / 1,65m andaime.',qtd:3,valor:1450,vt:4350,sit:'Pendente'},
+  {id:147,cat:'permanente',item:'Aparelho de Solda MIG 250A',desc:'250A, 11,2kVA, 220V, faixa 20-250A, tensão vazio 65V, engate 13mm, arame 0,8-1mm. Modelo referência: Multi Mig 250I V8 Brasil.',qtd:1,valor:3300,vt:3300,sit:'Pendente'},
+  {id:148,cat:'permanente',item:'Serra Circular 1500W',desc:'1500W, 6000RPM vazio, disco 184mm (7¼"), corte 90° 64mm / 45° 45mm, base aço reforçado. Modelo referência: Bosch GKS 150.',qtd:1,valor:900,vt:900,sit:'Pendente'},
+  {id:149,cat:'permanente',item:'Esmerilhadeira Angular 710W',desc:'710W, 12000RPM, disco 4½" (115mm), rosca M14, 1,7kg, 220V. Modelo referência: Bosch GWS 700.',qtd:1,valor:480,vt:480,sit:'Pendente'},
+  {id:150,cat:'permanente',item:'Lixadeira Orbital 230W',desc:'230W mín., 14000 OPM, ¼ folha de lixa, presilhas/grampos para troca rápida, empunhadura emborrachada. Modelo referência: DEWALT DWE6411.',qtd:1,valor:550,vt:550,sit:'Pendente'},
+  {id:151,cat:'permanente',item:'Motosserra Gasolina Stihl MS 250',desc:'2,3kW/3,1cv, 45,4cm³, sabre 40cm, tanque 0,47l, interruptor verão/inverno. Modelo referência: Stihl MS 250.',qtd:1,valor:2600,vt:2600,sit:'Pendente'},
+  {id:152,cat:'permanente',item:'Kit EPI Escalada',desc:'Cinto paraquedista 4 pontos + talabarte duplo Y com absorvedor + capacete plástico catraca 52-64cm. Suporta 140kg.',qtd:2,valor:580,vt:1160,sit:'Pendente'},
+  {id:153,cat:'permanente',item:'Caixa D\'Água 100L',desc:'Caixa d\'água polietileno com tampa, 100 litros.',qtd:2,valor:200,vt:400,sit:'Pendente'},
+  {id:154,cat:'permanente',item:'Serra Mármore 1450W',desc:'1450W, 12200RPM, disco 125mm, duplo isolamento, 220V/bivolt. Modelo referência: Makita 4100-NH2Z.',qtd:1,valor:760,vt:760,sit:'Pendente'},
+  {id:155,cat:'permanente',item:'Soprador de Folhas Elétrico 2000W',desc:'2000W, 660m³/h, 360km/h, 2 velocidades, 220V/bivolt. Modelo referência: Tekna B2000E.',qtd:2,valor:260,vt:520,sit:'Pendente'},
+  {id:156,cat:'permanente',item:'Lavadora Alta Pressão 1700W',desc:'1700W, 220V/bivolt, 2100psi, 6L/min, pistola/lança/bico turbo/mangueira 5m nylon/aplicador detergente. Modelo referência: WAP Combate Turbo 2600.',qtd:1,valor:1100,vt:1100,sit:'Pendente'},
+  {id:157,cat:'permanente',item:'Máquina de Lavar Roupa 18Kg',desc:'18kg, 11 programas, 5 níveis de água, 630RPM mín., cesto inox, classe energética A, dispenser. Modelo referência: Electrolux LEE18.',qtd:1,valor:2900,vt:2900,sit:'Pendente'},
+  {id:158,cat:'permanente',item:'Ar Condicionado Split Inverter 12000 BTUs',desc:'Split Inverter 12000BTU Quente/Frio, ciclo Inverter, classe A, vazão 826m³/h, branco, 220V. Modelo referência: Midea AI Ecomaster 38EZVQA12M5.',qtd:3,valor:2800,vt:8400,sit:'Pendente'},
+  {id:159,cat:'permanente',item:'Sanduicheira e Grill',desc:'Aço inox, antiaderente, 220V/bivolt, chapa ~22x14,5cm, luz indicadora, alça alumínio toque frio.',qtd:2,valor:160,vt:320,sit:'Pendente'},
+  {id:160,cat:'permanente',item:'Micro-ondas 33L 1400W',desc:'1400W, 33 litros, 51,5x30,4x38,7cm, cor branco. Modelo referência: Philco PMO38B 220V.',qtd:2,valor:680,vt:1360,sit:'Pendente'},
+  {id:161,cat:'permanente',item:'Jogo de Chave Allen 12 Peças',desc:'12 peças: 1/16", 5/64", 3/32", 1/8", 5/32", 3/16", 7/32", 1/4", 5/16", 3/8", 7/16", ½".',qtd:5,valor:130,vt:650,sit:'Pendente'},
+  {id:162,cat:'permanente',item:'Soprador Térmico 1600W Makita',desc:'1,6kW, 50-600°C, 570g, 220V/bivolt, 2 níveis de temperatura, fluxo 250-500L/min. Modelo referência: Makita HG5030K.',qtd:1,valor:590,vt:590,sit:'Pendente'},
+  {id:163,cat:'permanente',item:'Bebedouro Industrial Coluna 25L',desc:'Aço inox, 25L, 220V/bivolt, 2 torneiras geladas, temperatura mín. 5°C, 350W, compressor. Modelo referência: Frisbel 25L.',qtd:1,valor:2100,vt:2100,sit:'Pendente'},
+  {id:164,cat:'permanente',item:'Quadro Branco 120x200cm',desc:'Quadro branco não magnético 120x200cm, moldura e acabamento alumínio, suporte apagadores e canetas.',qtd:2,valor:780,vt:1560,sit:'Pendente'},
+  {id:165,cat:'permanente',item:'Estação de Trabalho Mesa em L',desc:'Mesa em L, cinza, 2 gavetas com chaves, 74x140x140cm, MDP.',qtd:5,valor:1150,vt:5750,sit:'Pendente'},
+  {id:166,cat:'permanente',item:'Armário de Aço 198cm',desc:'Epóxi, 4 prateleiras (1 fixa + 3 ajustáveis), 30kg/prateleira, fechadura Yale + 2 chaves, 198x90x40cm, suporte total 50kg+.',qtd:5,valor:650,vt:3250,sit:'Pendente'},
+  {id:167,cat:'permanente',item:'Talha Manual de Corrente 1T',desc:'Altura elevação mín. 5m, capacidade mín. 1000kg (1T).',qtd:2,valor:320,vt:640,sit:'Pendente'},
+  {id:168,cat:'permanente',item:'Kit Cavaletes 2T',desc:'2 cavaletes de liga de aço, capacidade mín. 2T, peso 3,7kg/kit.',qtd:2,valor:180,vt:360,sit:'Pendente'},
+  {id:169,cat:'permanente',item:'Kit Cavaletes 6T',desc:'2 cavaletes de liga de aço, capacidade mín. 6T.',qtd:2,valor:540,vt:1080,sit:'Pendente'},
+  {id:170,cat:'permanente',item:'Chave de Roda Desforcímetro',desc:'Multiplicador de torque, ferro fundido/aço 1045, torque aperto 5800Nm, desaperto 1200Nm, relação 1:60, encaixe 1". Inclui maleta, soquetes 32/33mm, manivela e extensão 290mm.',qtd:1,valor:580,vt:580,sit:'Pendente'},
+  {id:171,cat:'permanente',item:'Bomba de Óleo Manual',desc:'Transferidora de óleo, manivela, mangueira cristal 2,5m, bico de saída, vazão 250ml/ciclo mín., cap. 12L.',qtd:1,valor:650,vt:650,sit:'Pendente'},
+  {id:172,cat:'permanente',item:'Bomba de Transferência Manual',desc:'Sucção de água/lubrificantes/líquido lavador/anticongelantes/detergentes, 500ml/ciclo, mangueira 2m ¾", bomba ¾" NPT(F), sucção telescópica.',qtd:1,valor:550,vt:550,sit:'Pendente'},
+  {id:173,cat:'permanente',item:'Kit Extrator de Parafusos 5 Peças',desc:'Extratores de parafusos, 5 peças, medidas 3 a 18mm (1/8" a 3/4").',qtd:5,valor:20,vt:100,sit:'Pendente'},
+  {id:174,cat:'permanente',item:'Galão Metálico Combustível 20L Verde',desc:'Chapa aço alta resistência, pintura verde, 20L, 470mm alt x 350mm larg, 0,76kg.',qtd:2,valor:260,vt:520,sit:'Pendente'},
+  {id:175,cat:'permanente',item:'Kit Brocas 33 Peças',desc:'33 peças: brocas metal/concreto/madeira, pontas 25mm, soquetes sextavados, escareador, suporte magnético, maleta plástica.',qtd:3,valor:95,vt:285,sit:'Pendente'},
+  {id:176,cat:'permanente',item:'Máquina de Solda Inversora 160A',desc:'Materiais: aço carbono/ferro/inox. Fator trabalho 80%@160A, corrente 20-160A, eletrodo 6013 até 2,5mm, IP21, tensão vazio 72V, 3300W, 220V.',qtd:1,valor:350,vt:350,sit:'Pendente'},
+  {id:177,cat:'permanente',item:'Micro Retífica 135W (234 acessórios)',desc:'135W mín., 6 velocidades, maleta com 234 itens inclusos (brocas, pontas, discos, escovas, etc.). Modelo referência: Charbs CH2904-X.',qtd:1,valor:310,vt:310,sit:'Pendente'},
+  {id:178,cat:'permanente',item:'Kit Reparo de Pneu Sem Câmara',desc:'Kit NR-81 + maleta: escareador, aplicadores, cola 12g, 5 reparos (10cm), estilete e maleta plástica.',qtd:5,valor:70,vt:350,sit:'Pendente'},
+  {id:179,cat:'permanente',item:'Estação de Solda Yaxun 902+',desc:'Estação de solda e retrabalho ar quente Yaxun 902+, 220V.',qtd:1,valor:666.432,vt:666.432,sit:'Pendente'},
+  {id:180,cat:'permanente',item:'Câmera CFTV Analógica Full HD',desc:'Sensor 1/3" CMOS, 2MP Full HD (1920x1080), multiformato (AHD/HDTVI/HDCVI/CVBS), lente 2,8/3,6mm, IR 20m, IP66, 12VDC.',qtd:10,valor:145.584,vt:1455.84,sit:'Pendente'},
+  {id:181,cat:'permanente',item:'Suporte Projetor de Teto 360º',desc:'Bandeja 28-40cm, profundidade 26cm, altura livre 14cm, distância teto 50-75cm, inclinação -35°/+35°.',qtd:1,valor:259.32,vt:259.32,sit:'Pendente'},
+  {id:182,cat:'permanente',item:'Suporte Articulado TV Parede',desc:'Suporta TVs 38kg, VESA 100x100 a 400x400mm, braço recuado 5cm / estendido 50cm, aço carbono anticorrosivo.',qtd:2,valor:152.268,vt:304.536,sit:'Pendente'},
+  {id:183,cat:'permanente',item:'Caixa Acústica Bi-Amplificada 300W',desc:'300W RMS, Bluetooth, MP3 USB/SD, controle remoto frontal, 5 presets EQ, receptor FM, entradas XLR/TRS/P2/RCA, auto voltagem 100-240Vac.',qtd:1,valor:1614.468,vt:1614.468,sit:'Pendente'},
+  {id:184,cat:'permanente',item:'Suporte de Microfone',desc:'Metal/plástico, grampo ajustável até 5,5cm, tamanho 37x5,5x4,5cm, peso suportado 2kg, altura 78cm.',qtd:1,valor:107.976,vt:107.976,sit:'Pendente'},
+  {id:185,cat:'permanente',item:"TV 50' 4K 220V",desc:'TV 50", 4K, 2x HDMI, 2x USB, Bluetooth, LED, controle remoto, 220V.',qtd:3,valor:2446.176,vt:7338.528,sit:'Pendente'},
+  {id:186,cat:'permanente',item:'Mastro Telescópico Aço/Alumínio 10m',desc:'10m, aço carbono galvanizado/alumínio, 3-4 estágios, bucha redução alumínio, abraçadeiras, base fixação concreto/estais, compatível SPDA.',qtd:10,valor:1800,vt:18000,sit:'Pendente'},
+  {id:187,cat:'permanente',item:'Kit Trabalho em Altura NR-35',desc:'Cinto paraquedista 7 pontos + talabarte duplo Y com absorvedor + trava-quedas deslizante + talabarte posicionamento + 2 fitas ancoragem 120cm + 2 mosquetões oval. CA aprovado, NR-35.',qtd:1,valor:864,vt:864,sit:'Pendente'},
+  {id:188,cat:'permanente',item:'Capacete Segurança Tipo Alpinista',desc:'Tipo III (alpinista) sem aba, PEAD UV, catraca giratória 52-64cm, jugular 3-6 pontos, slots para acessórios, CA aprovado.',qtd:1,valor:226.8,vt:226.8,sit:'Pendente'},
+  {id:189,cat:'permanente',item:'Mesa de Som 8 Canais Bluetooth',desc:'8 canais, Bluetooth, USB (MP3/gravação), EQ 2-3 bandas, Phantom Power +48V, saídas XLR/P10/fone, DSP reverb/delay, bivolt.',qtd:1,valor:1402.8,vt:1402.8,sit:'Pendente'},
+  {id:190,cat:'permanente',item:'Flight Case Rack 16U',desc:'Rack 16U, profundidade útil 70cm, MDF, rodas 3" giratórias c/ freio, capacidade 200kg, padrão ATA300, IP44.',qtd:1,valor:2160,vt:2160,sit:'Pendente'},
+  {id:191,cat:'permanente',item:'Soprador Térmico 2000W 3 Estágios',desc:'2000W, 3 estágios de temperatura/fluxo (50°C-2000W-550°C), formato pistola, isolação dupla, 2 bicos, para remoção tintas/moldagem PVC.',qtd:1,valor:214.8,vt:214.8,sit:'Pendente'},
+  {id:192,cat:'permanente',item:'Gravador DVR XVR 16 Canais',desc:'DVR 16 canais, 5 tecnologias (HDCVI/AHD/HDTVI/IP/Analógico), 4K (8MP), H.265+, HDMI/VGA, analíticos de vídeo, suporta 2+ HDs SATA. Modelo referência: Intelbras MHDX 5216.',qtd:1,valor:1866,vt:1866,sit:'Pendente'},
+  {id:193,cat:'permanente',item:'Câmera de Segurança IP Full HD',desc:'Sensor 1/2.7" 2MP CMOS, 1920x1080, alcance 30m IR, compressão H.264/H.265/MJPEG.',qtd:24,valor:370.704,vt:8896.896,sit:'Pendente'},
+];
+
+let proximo_id=194;
+
+function carregar(){
+  try{
+    const d=localStorage.getItem(KEY);
+    if(d){const p=JSON.parse(d);proximo_id=p.pid||194;return p.itens||DADOS_INICIAIS;}
+  }catch(e){}
+  return JSON.parse(JSON.stringify(DADOS_INICIAIS));
+}
+
+function salvar(itens){
+  try{localStorage.setItem(KEY,JSON.stringify({itens,pid:proximo_id}));}catch(e){}
+}
+
+let itens=carregar();
+
+function fmt(v){
+  if(!v||v===0)return'—';
+  return'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+function badge(s){
+  const m={Adquirido:'ba',Pendente:'bp',Cancelado:'bc','Em andamento':'bi'};
+  return`<span class="badge ${m[s]||'bp'}">${s}</span>`;
+}
+
+function catLabel(c){
+  const ct=CATS[c];
+  return`<span class="cat-label ${ct.cls}">${ct.label.split('–')[0].trim()}</span>`;
+}
+
+function metricas(lista,elId){
+  const total=lista.length;
+  const adq=lista.filter(i=>i.sit==='Adquirido').length;
+  const pend=lista.filter(i=>i.sit==='Pendente').length;
+  const vt=lista.reduce((s,i)=>s+(i.vt||0),0);
+  document.getElementById(elId).innerHTML=`
+    <div class="met"><div class="mlabel">Total de Itens</div><div class="mval">${total}</div></div>
+    <div class="met"><div class="mlabel">Adquiridos</div><div class="mval g">${adq}</div></div>
+    <div class="met"><div class="mlabel">Pendentes</div><div class="mval r">${pend}</div></div>
+    <div class="met"><div class="mlabel">Valor Total</div><div class="mval d">${fmt(vt)}</div></div>
+  `;
+}
+
+function renderGeral(){
+  const q=(document.getElementById('busca-geral').value||'').toLowerCase();
+  const lista=itens.filter(i=>!q||i.item.toLowerCase().includes(q)||i.desc.toLowerCase().includes(q)||(i.sit||'').toLowerCase().includes(q));
+  metricas(lista,'met-geral');
+  const tb=document.getElementById('tbody-geral');
+  if(!lista.length){tb.innerHTML=`<tr><td colspan="8"><div class="empty">Nenhum item encontrado</div></td></tr>`;return;}
+  tb.innerHTML=lista.map((it,i)=>`<tr>
+    <td class="m">${String(i+1).padStart(2,'0')}</td>
+    <td>${catLabel(it.cat)}</td>
+    <td style="font-weight:600;font-size:13px">${it.item}</td>
+    <td class="desc-cell" title="${(it.desc||'').replace(/"/g,'&quot;')}">${it.desc||'—'}</td>
+    <td class="n" style="text-align:center">${it.qtd||'—'}</td>
+    <td class="n">${fmt(it.valor)}</td>
+    <td class="n">${fmt(it.vt)}</td>
+    <td>${badge(it.sit)}</td>
+  </tr>`).join('');
+}
+
+function renderCat(cat){
+  const q=(document.getElementById('busca-'+cat).value||'').toLowerCase();
+  const lista=itens.filter(i=>i.cat===cat&&(!q||i.item.toLowerCase().includes(q)||i.desc.toLowerCase().includes(q)));
+  metricas(lista,'met-'+cat);
+  const tb=document.getElementById('tbody-'+cat);
+  if(!lista.length){tb.innerHTML=`<tr><td colspan="7"><div class="empty">Nenhum item encontrado</div></td></tr>`;return;}
+  tb.innerHTML=lista.map((it,i)=>`<tr>
+    <td class="m">${String(i+1).padStart(2,'0')}</td>
+    <td style="font-weight:600;font-size:13px">${it.item}</td>
+    <td class="desc-cell" title="${(it.desc||'').replace(/"/g,'&quot;')}">${it.desc||'—'}</td>
+    <td class="n" style="text-align:center">${it.qtd||'—'}</td>
+    <td class="n">${fmt(it.valor)}</td>
+    <td class="n">${fmt(it.vt)}</td>
+    <td>${badge(it.sit)}</td>
+  </tr>`).join('');
+}
+
+function renderGer(){
+  const tb=document.getElementById('tbody-ger');
+  if(!itens.length){tb.innerHTML=`<tr><td colspan="7"><div class="empty">Nenhum item cadastrado</div></td></tr>`;return;}
+  tb.innerHTML=itens.map((it,i)=>`<tr>
+    <td class="m">${String(i+1).padStart(2,'0')}</td>
+    <td>${catLabel(it.cat)}</td>
+    <td style="font-weight:600;font-size:13px">${it.item}</td>
+    <td class="n" style="text-align:center">${it.qtd||'—'}</td>
+    <td class="n">${fmt(it.vt)}</td>
+    <td>${badge(it.sit)}</td>
+    <td><button class="btn-r" onclick="rem(${it.id})" title="Remover">×</button></td>
+  </tr>`).join('');
+}
+
+function addItem(){
+  const item=document.getElementById('f-item').value.trim();
+  if(!item){alert('Informe o nome do item!');return;}
+  const qtd=parseInt(document.getElementById('f-qtd').value)||1;
+  const valor=parseFloat(document.getElementById('f-valor').value)||0;
+  const novo={
+    id:proximo_id++,
+    cat:document.getElementById('f-cat').value,
+    item,
+    desc:document.getElementById('f-desc').value.trim(),
+    qtd,valor,vt:qtd*valor,
+    sit:document.getElementById('f-sit').value
+  };
+  itens.push(novo);
+  salvar(itens);
+  ['f-item','f-desc','f-qtd','f-valor'].forEach(id=>document.getElementById(id).value='');
+  renderGer();
+  renderGeral();
+}
+
+function rem(id){
+  if(!confirm('Remover este item?'))return;
+  itens=itens.filter(i=>i.id!==id);
+  salvar(itens);
+  renderGer();
+  renderGeral();
+}
+
+function trocarTab(nome){
+  const tabs=['geral','tic','consumo','servico','permanente','gerenciar'];
+  const tabEls=document.querySelectorAll('.tab');
+  tabs.forEach((t,i)=>{
+    tabEls[i].classList.toggle('ativo',t===nome);
+    const el=document.getElementById('tab-'+t);
+    if(el)el.classList.toggle('ativo',t===nome);
+  });
+  if(nome==='geral')renderGeral();
+  else if(nome==='gerenciar')renderGer();
+  else if(['tic','consumo','servico','permanente'].includes(nome))renderCat(nome);
+}
+
+function exportar(){
+  const data=new Date().toLocaleDateString('pt-BR');
+  const grupos={tic:'TIC / Informática',consumo:'Material de Consumo – ND30',servico:'Contratação de Serviço – ND39',permanente:'Material Permanente – ND52'};
+  let body='';
+  for(const [cat,label] of Object.entries(grupos)){
+    const lista=itens.filter(i=>i.cat===cat);
+    if(!lista.length)continue;
+    const tot=lista.reduce((s,i)=>s+(i.vt||0),0);
+    body+=`<h2>${label}</h2><table><thead><tr><th>#</th><th>Item</th><th>Descrição</th><th>Qtd</th><th>Valor Unit.</th><th>Valor Total</th><th>Situação</th></tr></thead><tbody>`;
+    lista.forEach((it,i)=>{
+      body+=`<tr><td>${String(i+1).padStart(2,'0')}</td><td>${it.item}</td><td>${it.desc||'—'}</td><td>${it.qtd||'—'}</td><td>R$ ${Number(it.valor||0).toFixed(2).replace('.',',')}</td><td>R$ ${Number(it.vt||0).toFixed(2).replace('.',',')}</td><td>${it.sit}</td></tr>`;
+    });
+    body+=`</tbody><tfoot><tr><td colspan="5" style="text-align:right;font-weight:bold">Total ${label.split('–')[0].trim()}:</td><td style="font-weight:bold;color:#1a4731">R$ ${tot.toLocaleString('pt-BR',{minimumFractionDigits:2})}</td><td></td></tr></tfoot></table>`;
+  }
+  const total=itens.reduce((s,i)=>s+(i.vt||0),0);
+  const html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>8ª Cia Com – DFD Compilado</title><style>
+  body{font-family:Arial,sans-serif;background:#f5f5f5;color:#222;padding:30px;max-width:1200px;margin:0 auto}
+  h1{color:#1a4731;font-size:22px;letter-spacing:1px;margin-bottom:4px}
+  p{color:#666;margin-bottom:24px;font-size:13px}
+  h2{color:#2d6a4f;font-size:15px;text-transform:uppercase;letter-spacing:1px;margin:28px 0 10px;border-bottom:2px solid #2d6a4f;padding-bottom:4px}
+  table{width:100%;border-collapse:collapse;margin-bottom:20px;background:#fff;border-radius:6px;overflow:hidden}
+  th{background:#1a4731;color:#c9a84c;padding:9px 12px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+  td{padding:9px 12px;font-size:12px;border-bottom:1px solid #e0e0e0}
+  tr:hover{background:#f9f9f9}
+  tfoot td{background:#f0f7f4;font-size:13px}
+  .total-geral{background:#1a4731;color:#fff;padding:14px 20px;border-radius:8px;font-size:16px;margin-top:10px}
+  </style></head><body>
+  <h1>8ª Cia Com — DFD Compilado</h1>
+  <p>Documento de Formalização de Demanda · Gerado em ${data}</p>
+  ${body}
+  <div class="total-geral">VALOR TOTAL GERAL: R$ ${total.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+  </body></html>`;
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`8cia-dfd-${data.replace(/\//g,'-')}.html`;
+  a.click();
+}
+
+document.getElementById('dataAtual').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
+renderGeral();
+</script>
